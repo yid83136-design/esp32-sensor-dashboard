@@ -1,5 +1,7 @@
 # ESP32 一号板：温湿度、热电偶与手机网页
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 经典 ESP32 + SSD1306 OLED + SHT3x + MAX6675 的 MicroPython 项目。板上每 2 秒读取环境温湿度与 K 型热电偶温度，OLED 轮播数值和网络地址；手机可查看实时曲线、最近 24 小时的浏览器记录，并导出 CSV 或 Excel `.xlsx`。
 
 ## 接线
