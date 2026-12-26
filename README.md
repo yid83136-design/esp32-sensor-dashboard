@@ -41,3 +41,19 @@ mpremote connect $port reset
 - `examples/`：早期 Arduino / MicroPython 入门实验，不是当前主程序。
 
 电脑端测试需要 Python；浏览器测试还需要 `playwright` 和浏览器运行时。先运行 `python check_wifi_dashboard.py --preview`，再在另一个终端运行 `python check_wifi_browser.py`。测试中的预览图与导出文件均为模拟数据。真实运行还要确认 OLED 翻页、手机读数持续刷新和传感器实际接线。
+
+---
+
+## 🏗️ 系统数据流 | Hardware & Data Architecture
+
+```mermaid
+flowchart LR
+    S1["🌡️ SHT3x 温湿度 (I2C: D25/D26)"] --> MCU["📟 ESP32 (MicroPython)"]
+    S2["🔥 MAX6675 热电偶 (SPI: D18/D23/D19)"] --> MCU
+    MCU -->|"I2C: D21/D22"| OLED["🖥️ SSD1306 128x64 OLED"]
+    MCU -->|"AP 热点 / 局域网 HTTP"| WEB["📱 手机实时曲线 & CSV/XLSX 导出"]
+```
+
+## 🌐 English Summary
+
+**`esp32-sensor-dashboard`** is a MicroPython environmental & thermocouple telemetry station running on classic ESP32 with **SSD1306 128×64 OLED**, **SHT3x** (ambient temperature/humidity), and **MAX6675** (K-type thermocouple). It samples every 2 seconds, rotates readings & LAN IP on the OLED display, and serves a built-in mobile web dashboard with live charts, 24-hour browser history caching, Wi-Fi provisioning, and one-click **CSV / Excel (`.xlsx`)** export.
